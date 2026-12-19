@@ -7,7 +7,7 @@
     <groupId>mx.tienda</groupId>
     <artifactId>sistema-pedidos</artifactId>
     <!-- La versión debe coincidir con la etiqueta de la release (v1.0.0) -->
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
     <name>Sistema de Pedidos - Tienda de Tenis y Perfumes</name>
 
