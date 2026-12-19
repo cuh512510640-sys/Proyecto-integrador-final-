@@ -1,0 +1,9 @@
+# Configuración de ejemplo del Sistema de Pedidos.
+# Cópiala como config/app.properties (los scripts de instalación lo hacen solos).
+# No pongas contraseñas ni datos personales en este archivo.
+
+# modo: sqlite (guarda en archivo) o memoria (no guarda nada al salir)
+modo=sqlite
+
+# Ruta del archivo de base de datos (se crea solo si no existe)
+bd.ruta=datos/tienda.db
