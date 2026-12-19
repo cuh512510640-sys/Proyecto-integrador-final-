@@ -17,7 +17,7 @@ public class CalculadoraTotales {
 
     public static final BigDecimal UMBRAL_DESCUENTO = new BigDecimal("3000.00");
     public static final BigDecimal TASA_DESCUENTO = new BigDecimal("0.10");
-    public static final BigDecimal TASA_IVA = new BigDecimal("0.15");
+    public static final BigDecimal TASA_IVA = new BigDecimal("0.16");
 
     /** Resultado del cálculo. */
     public record Totales(BigDecimal subtotal, BigDecimal descuento, BigDecimal iva, BigDecimal total) {
