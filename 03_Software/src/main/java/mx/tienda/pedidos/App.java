@@ -76,7 +76,7 @@ public final class App {
         FabricaRepositorios fabrica = Configuracion.crearFabrica("memoria");
         CatalogoServicio catalogo = new CatalogoServicio(fabrica.productos());
         ClienteServicio clientes = new ClienteServicio(fabrica.clientes());
-        PedidoServicio pedidos = new PedidoServicio(fabrica, new CalculadoraTotales());
+        PedidoServicio pedidos = new PedidoServicio(fabrica, clientes, new CalculadoraTotales());
 
         System.out.println("Datos de prueba cargados: " + DatosDePrueba.cargar(catalogo, clientes));
 

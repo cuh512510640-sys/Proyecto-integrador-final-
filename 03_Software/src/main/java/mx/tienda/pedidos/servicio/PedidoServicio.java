@@ -37,10 +37,14 @@ public class PedidoServicio {
     private final ClienteServicio clientes;
     private final CalculadoraTotales calculadora;
 
-    public PedidoServicio(FabricaRepositorios fabrica, CalculadoraTotales calculadora) {
+    /**
+     * R-02: ClienteServicio se recibe por constructor (inyección de dependencias)
+     * en lugar de crearse aquí dentro, para quitar la dependencia oculta.
+     */
+    public PedidoServicio(FabricaRepositorios fabrica, ClienteServicio clientes, CalculadoraTotales calculadora) {
         this.productos = fabrica.productos();
         this.pedidos = fabrica.pedidos();
-        this.clientes = new ClienteServicio(fabrica.clientes());
+        this.clientes = clientes;
         this.calculadora = calculadora;
     }
 

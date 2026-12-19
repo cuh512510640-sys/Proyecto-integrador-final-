@@ -41,14 +41,15 @@ class RepositoriosSQLiteTest {
         FabricaRepositoriosSQLite primera = new FabricaRepositoriosSQLite();
         new CatalogoServicio(primera.productos()).registrar(Categoria.TENIS,
                 DatosProducto.tenis("TEN-001", "Air Runner", "Nike", new BigDecimal("2499.00"), 3, 26.5, "Blanco"));
-        int clienteId = new ClienteServicio(primera.clientes()).registrar("Ana López", "7711234567", "ana@correo.com").getId();
+        ClienteServicio clientesPrimera = new ClienteServicio(primera.clientes());
+        int clienteId = clientesPrimera.registrar("Ana López", "7711234567", "ana@correo.com").getId();
         Map<String, Integer> carrito = new LinkedHashMap<>();
         carrito.put("TEN-001", 2);
-        int pedidoId = new PedidoServicio(primera, new CalculadoraTotales()).crearPedido(clienteId, carrito).getId();
+        int pedidoId = new PedidoServicio(primera, clientesPrimera, new CalculadoraTotales()).crearPedido(clienteId, carrito).getId();
 
         // Simula cerrar y volver a abrir la aplicación
         FabricaRepositoriosSQLite segunda = new FabricaRepositoriosSQLite();
-        PedidoServicio pedidos = new PedidoServicio(segunda, new CalculadoraTotales());
+        PedidoServicio pedidos = new PedidoServicio(segunda, new ClienteServicio(segunda.clientes()), new CalculadoraTotales());
         Pedido leido = pedidos.obtener(pedidoId);
 
         assertEquals("Ana López", leido.getCliente().getNombre());

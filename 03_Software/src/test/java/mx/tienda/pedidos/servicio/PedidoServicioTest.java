@@ -38,7 +38,7 @@ class PedidoServicioTest {
         FabricaRepositorios fabrica = new FabricaRepositoriosMemoria();
         catalogo = new CatalogoServicio(fabrica.productos());
         ClienteServicio clientes = new ClienteServicio(fabrica.clientes());
-        pedidos = new PedidoServicio(fabrica, new CalculadoraTotales());
+        pedidos = new PedidoServicio(fabrica, clientes, new CalculadoraTotales());
 
         catalogo.registrar(Categoria.TENIS,
                 DatosProducto.tenis("TEN-001", "Air Runner", "Nike", new BigDecimal("2499.00"), 3, 26.5, "Blanco"));
