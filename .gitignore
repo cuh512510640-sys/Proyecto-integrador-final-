@@ -1,0 +1,23 @@
+# Compilación de Maven
+target/
+
+# Base de datos local y despliegues de prueba (se generan al usar la app)
+03_Software/datos/
+03_Software/despliegue/
+*.db
+
+# Configuración local (se sube solo el .example)
+03_Software/config/app.properties
+
+# IDEs y sistema operativo
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Registros
+*.log
