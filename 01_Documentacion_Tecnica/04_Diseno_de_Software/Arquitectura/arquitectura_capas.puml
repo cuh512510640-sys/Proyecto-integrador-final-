@@ -1,0 +1,45 @@
+@startuml
+' Propósito: vista general de la arquitectura en capas
+title Arquitectura general - Monolito en capas
+
+rectangle "Capa de presentación" #E3F2FD {
+  [MenuConsola] as UI
+  [App (main, --demo, --version)] as APP
+}
+rectangle "Capa de negocio" #E8F5E9 {
+  [CatalogoServicio] as CAT
+  [ClienteServicio] as CLI
+  [PedidoServicio] as PED
+  [CalculadoraTotales] as CALC
+  [Validador] as VAL
+  [CreadorProducto (Factory Method)] as FAB
+}
+rectangle "Capa de acceso a datos" #FFF3E0 {
+  [FabricaRepositorios (Abstract Factory)] as FR
+  [Repositorios SQLite] as RSQL
+  [Repositorios memoria] as RMEM
+  [ConexionBD (Singleton)] as CON
+}
+database "SQLite" as BD
+
+APP --> UI
+UI --> CAT
+UI --> CLI
+UI --> PED
+PED --> CALC
+CAT --> FAB
+FAB --> VAL
+CLI --> VAL
+PED --> FR
+CAT --> FR
+FR --> RSQL
+FR --> RMEM
+RSQL --> CON
+CON --> BD
+
+note bottom of FR
+  Cada capa solo llama a la de abajo.
+  La capa de negocio depende de interfaces,
+  no de SQLite.
+end note
+@enduml

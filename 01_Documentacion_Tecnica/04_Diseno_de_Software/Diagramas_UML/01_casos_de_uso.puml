@@ -1,0 +1,40 @@
+@startuml
+' Propósito: mostrar actores, funciones y límites del sistema (RF-01 a RF-11)
+title Diagrama de casos de uso - Sistema de Pedidos
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Vendedor" as V
+actor "Encargado\nde tienda" as E
+V <|-- E
+
+rectangle "Sistema de Pedidos" {
+  usecase "UC-01 Registrar producto\n(RF-01)" as UC1
+  usecase "UC-02 Consultar / buscar\ncatálogo (RF-02)" as UC2
+  usecase "UC-03 Actualizar stock\n(RF-03)" as UC3
+  usecase "UC-04 Registrar cliente\n(RF-04)" as UC4
+  usecase "UC-05 Crear pedido\n(RF-05)" as UC5
+  usecase "Calcular totales\n(RF-06)" as UC6
+  usecase "Verificar stock" as UCS
+  usecase "UC-06 Cambiar estado\nde pedido (RF-07)" as UC7
+  usecase "UC-07 Cancelar pedido\n(RF-08)" as UC8
+  usecase "UC-08 Consultar pedidos\n(RF-09)" as UC9
+  usecase "UC-09 Ver reporte\nde ventas (RF-10)" as UC10
+  usecase "UC-10 Crear variante\nde producto (RF-11)" as UC11
+}
+
+V --> UC2
+V --> UC4
+V --> UC5
+V --> UC7
+V --> UC9
+E --> UC1
+E --> UC3
+E --> UC10
+E --> UC11
+
+UC5 ..> UC6 : <<include>>
+UC5 ..> UCS : <<include>>
+UC8 ..> UC7 : <<extend>>
+UC11 ..> UC1 : <<extend>>
+@enduml

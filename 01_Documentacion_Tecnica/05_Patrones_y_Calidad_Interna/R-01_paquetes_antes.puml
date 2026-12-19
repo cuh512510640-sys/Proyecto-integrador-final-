@@ -1,0 +1,27 @@
+@startuml
+' Propósito: estado ANTES de la refactorización R-01 (tres dependencias circulares en rojo)
+title R-01 ANTES - dependencias entre paquetes (con ciclos)
+
+package "raíz (App, Configuracion)" as raiz
+package ui
+package servicio
+package fabrica
+package modelo
+package repositorio
+package "repositorio.memoria" as memoria
+package "repositorio.sqlite" as sqlite
+
+raiz ..> ui
+ui ..> raiz #red : Configuracion.version()
+ui ..> servicio
+servicio ..> fabrica
+fabrica ..> servicio #red : Validador
+servicio ..> repositorio
+repositorio ..> memoria #red : segunModo()
+repositorio ..> sqlite #red : segunModo()
+memoria ..> repositorio
+sqlite ..> repositorio
+fabrica ..> modelo
+memoria ..> modelo
+sqlite ..> modelo
+@enduml

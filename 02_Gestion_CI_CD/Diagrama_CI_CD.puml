@@ -1,0 +1,47 @@
+@startuml
+' Propósito: flujo del pipeline .github/workflows/ci-cd.yml y rollback.yml
+title Flujo CI/CD - Sistema de Pedidos
+
+start
+:Planeación: issue en GitHub + tarjeta en tablero;
+:Desarrollo en rama feature/* o fix/*;
+:git push;
+partition "Job: construir-y-probar" {
+  :Construcción: mvn compile;
+  :Pruebas: mvn verify (JUnit);
+  :Calidad: JaCoCo cobertura >= 60 %;
+  if (¿Todo pasó?) then (no)
+    #pink:Pipeline en rojo
+    No se despliega ni se libera;
+    :Corregir y hacer nuevo push;
+    stop
+  else (sí)
+    :Subir JAR y reportes como artefactos;
+  endif
+}
+:Pull request a main;
+partition "Job: revision-dependencias (solo PR)" {
+  :dependency-review-action
+  (falla con vulnerabilidad alta);
+}
+:Revisión técnica y merge a main;
+partition "Job: desplegar-pruebas (main y tags)" {
+  :desplegar.sh -> entorno de pruebas;
+  :verificar.sh: prueba de humo
+(opciones ~--version y ~--demo);
+}
+:git tag vX.Y.Z y push del tag;
+partition "Job: liberar (solo tags v*)" {
+  :Verificar etiqueta = versión del pom.xml;
+  :Publicar GitHub Release con JAR + SHA-256;
+}
+partition "Operación y retroalimentación" {
+  :Usuario reporta incidencia (issue);
+  if (¿Falla grave en la versión liberada?) then (sí)
+    :Workflow "Rollback" (manual)
+    regresa a la versión anterior y la verifica;
+  endif
+  :Corrección en rama fix/* y nueva versión;
+}
+stop
+@enduml

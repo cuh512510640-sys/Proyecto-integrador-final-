@@ -1,0 +1,26 @@
+@startuml
+' Propósito: módulos, interfaces que ofrecen y dependencias entre ellos
+title Diagrama de componentes - Sistema de Pedidos
+
+component "Interfaz de consola\n(ui.MenuConsola)" as UI
+component "Servicios de negocio\n(servicio)" as SRV
+component "Fábrica de productos\n(fabrica)" as FAB
+component "Modelo de dominio\n(modelo)" as MOD
+component "Repositorios SQLite\n(repositorio.sqlite)" as SQL
+component "Repositorios en memoria\n(repositorio.memoria)" as MEM
+database "SQLite\n(tienda.db)" as BD
+
+interface "FabricaRepositorios" as IFR
+interface "ProductoRepositorio\nClienteRepositorio\nPedidoRepositorio" as IREP
+
+UI --> SRV : usa
+SRV --> FAB : crea productos
+SRV --> MOD
+SRV --> IFR : requiere
+SQL -up- IFR
+MEM -up- IFR
+SQL -up- IREP
+MEM -up- IREP
+SQL --> BD : JDBC (sqlite-jdbc)
+FAB --> MOD
+@enduml

@@ -1,0 +1,148 @@
+@startuml
+' Propósito: estructura estática del dominio, servicios y patrones creacionales
+title Diagrama de clases - Sistema de Pedidos
+skinparam classAttributeIconSize 0
+hide empty members
+
+package modelo {
+  abstract class Producto <<Prototype>> {
+    - id : int
+    - sku : String
+    - nombre : String
+    - marca : String
+    - precio : BigDecimal
+    - stock : int
+    + {abstract} getCategoria() : Categoria
+    + {abstract} getDetalle() : String
+    + clonar(nuevoSku : String) : Producto
+    + hayStock(cantidad : int) : boolean
+    + descontarStock(cantidad : int)
+    + devolverStock(cantidad : int)
+  }
+  class Tenis {
+    - talla : double
+    - color : String
+  }
+  class Perfume {
+    - mililitros : int
+    - concentracion : String
+  }
+  class Cliente {
+    - id : int
+    - nombre : String
+    - telefono : String
+    - correo : String
+  }
+  class Pedido {
+    - id : int
+    - fecha : LocalDateTime
+    - estado : EstadoPedido
+    - subtotal : BigDecimal
+    - descuento : BigDecimal
+    - iva : BigDecimal
+    - total : BigDecimal
+    + {static} builder() : Pedido.Builder
+    + totalPiezas() : int
+  }
+  class "Pedido.Builder" as Builder <<Builder>> {
+    + cliente(c : Cliente) : Builder
+    + agregarLinea(l : LineaPedido) : Builder
+    + totales(...) : Builder
+    + build() : Pedido
+  }
+  class LineaPedido {
+    - sku : String
+    - nombreProducto : String
+    - cantidad : int
+    - precioUnitario : BigDecimal
+    + subtotal() : BigDecimal
+  }
+  enum EstadoPedido {
+    REGISTRADO
+    PAGADO
+    ENVIADO
+    ENTREGADO
+    CANCELADO
+    + puedeCambiarA(e : EstadoPedido) : boolean
+  }
+  enum Categoria {
+    TENIS
+    PERFUME
+  }
+}
+
+package fabrica {
+  abstract class CreadorProducto <<Factory Method>> {
+    + {static} para(c : Categoria) : CreadorProducto
+    + crear(d : DatosProducto) : Producto
+    # {abstract} crearProducto(d : DatosProducto) : Producto
+  }
+  class CreadorTenis
+  class CreadorPerfume
+}
+
+package servicio {
+  class CatalogoServicio {
+    + registrar(c : Categoria, d : DatosProducto) : Producto
+    + buscar(texto : String) : List<Producto>
+    + actualizarStock(sku : String, n : int) : Producto
+    + crearVariante(sku : String, nuevo : String, valor : double) : Producto
+  }
+  class ClienteServicio {
+    + registrar(nombre, telefono, correo) : Cliente
+  }
+  class PedidoServicio {
+    + crearPedido(clienteId : int, skuCantidad : Map) : Pedido
+    + cambiarEstado(id : int, e : EstadoPedido) : Pedido
+    + reporteVentas() : ReporteVentas
+  }
+  class CalculadoraTotales {
+    + calcular(lineas : List<LineaPedido>) : Totales
+  }
+}
+
+package repositorio {
+  interface FabricaRepositorios <<Abstract Factory>> {
+    + productos() : ProductoRepositorio
+    + clientes() : ClienteRepositorio
+    + pedidos() : PedidoRepositorio
+  }
+  interface ProductoRepositorio
+  interface ClienteRepositorio
+  interface PedidoRepositorio
+  class FabricaRepositoriosSQLite
+  class FabricaRepositoriosMemoria
+  class ConexionBD <<Singleton>> {
+    - {static} instancia : ConexionBD
+    + {static} getInstancia() : ConexionBD
+    + abrir() : Connection
+  }
+}
+
+Producto <|-- Tenis
+Producto <|-- Perfume
+Producto --> Categoria
+Pedido "1" *-- "1..*" LineaPedido
+Pedido "0..*" --> "1" Cliente
+Pedido --> EstadoPedido
+Builder ..> Pedido : crea
+
+CreadorProducto <|-- CreadorTenis
+CreadorProducto <|-- CreadorPerfume
+CreadorTenis ..> Tenis : crea
+CreadorPerfume ..> Perfume : crea
+
+CatalogoServicio --> ProductoRepositorio
+CatalogoServicio ..> CreadorProducto
+ClienteServicio --> ClienteRepositorio
+PedidoServicio --> FabricaRepositorios
+PedidoServicio --> CalculadoraTotales
+PedidoServicio ..> Builder
+
+FabricaRepositorios <|.. FabricaRepositoriosSQLite
+FabricaRepositorios <|.. FabricaRepositoriosMemoria
+FabricaRepositoriosSQLite --> ConexionBD
+FabricaRepositorios ..> ProductoRepositorio
+FabricaRepositorios ..> ClienteRepositorio
+FabricaRepositorios ..> PedidoRepositorio
+@enduml

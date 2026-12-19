@@ -1,0 +1,44 @@
+@startuml
+' Propósito: flujo, decisiones y alternativas del proceso principal (RF-05, RF-06)
+title Diagrama de actividades - Crear pedido
+
+|Vendedor|
+start
+:Capturar número de cliente;
+|Sistema|
+if (¿Cliente existe?) then (no)
+  :Mostrar "No existe el cliente";
+  stop
+else (sí)
+endif
+|Vendedor|
+repeat
+  :Capturar SKU y cantidad;
+repeat while (¿Agregar otro producto?) is (sí) not (no)
+|Sistema|
+if (¿Carrito vacío?) then (sí)
+  :Mostrar "El pedido debe tener al menos un producto";
+  stop
+endif
+while (¿Quedan productos por revisar?) is (sí)
+  if (¿Cantidad entre 1 y 10?) then (no)
+    :Mostrar error de cantidad;
+    stop
+  endif
+  if (¿Hay stock suficiente?) then (no)
+    :Mostrar stock disponible;
+    stop
+  endif
+endwhile (no)
+:Calcular subtotal;
+if (¿Subtotal >= $3,000?) then (sí)
+  :Aplicar 10 % de descuento;
+else (no)
+endif
+:Calcular IVA 16 % y total;
+:Guardar pedido en estado REGISTRADO;
+:Descontar stock;
+|Vendedor|
+:Ver detalle y total del pedido;
+stop
+@enduml

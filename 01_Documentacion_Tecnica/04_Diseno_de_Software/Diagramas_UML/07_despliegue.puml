@@ -1,0 +1,30 @@
+@startuml
+' Propósito: nodos, entornos y artefactos (RNF-04)
+title Diagrama de despliegue - Sistema de Pedidos
+
+node "GitHub" {
+  artifact "Repositorio\n(código + docs)" as REPO
+  node "GitHub Actions\n(ubuntu-latest, Java 17)" as GA {
+    artifact "pipeline ci-cd.yml" as PIPE
+  }
+  artifact "Release vX.Y.Z\nsistema-pedidos-X.Y.Z.jar\n+ .sha256" as REL
+}
+
+node "PC de la tienda\n(Windows / Linux, Java 17+)" as PC {
+  artifact "sistema-pedidos-X.Y.Z.jar" as JAR
+  file "config/app.properties" as CFG
+  database "datos/tienda.db\n(SQLite)" as DB
+}
+
+node "Entorno de pruebas\n(carpeta despliegue/ en el runner o en local)" as PRU {
+  artifact "actual.jar" as ACT
+  file "historial.log" as LOG
+}
+
+REPO --> PIPE : push / tag
+PIPE --> REL : publica
+PIPE --> ACT : despliega y verifica
+REL --> JAR : descarga
+JAR --> CFG : lee
+JAR --> DB : JDBC
+@enduml

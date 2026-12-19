@@ -1,0 +1,15 @@
+# Registro de cambios relevantes
+
+Este registro se referencia desde el Excel de calidad (hoja *Gestión de cambios*) y desde el documento integrador. ✍️ Completar IDs de commit, PR e issues reales.
+
+| ID | Cambio | Justificación | Impacto | Referencia en el repositorio |
+|---|---|---|---|---|
+| CC-01 | Refactorización R-01: eliminar 3 dependencias circulares entre paquetes (nuevo paquete `validacion`, `Configuracion.crearFabrica`, versión por constructor en `MenuConsola`). | Los ciclos aumentaban el acoplamiento y rompían el estilo en capas (RNF-05). | Sin cambio de comportamiento; pruebas de regresión en verde. Diagrama de paquetes actualizado. | ✍️ commit inicial / issue |
+| CC-02 | Corrección tras ejecución fallida controlada del pipeline (ver Evidencias). | Demostrar que una prueba fallida bloquea la liberación. | La versión no se publicó hasta corregir. | ✍️ commit que rompe, ejecución en rojo, commit de corrección, ejecución en verde |
+| CC-03 | Refactorización R-02: `PedidoServicio` recibe `ClienteServicio` por constructor. | Quitar dependencia oculta (acoplamiento). | Cambian constructores en `App`, `MenuConsola` y pruebas; comportamiento igual. | ✍️ PR #… |
+| CC-04 | ✍️ Cambio acordado en la validación de requisitos o aportación recibida de un compañero. | ✍️ | ✍️ | ✍️ |
+
+## Versiones
+
+- **v1.0.0** — primera versión liberada.
+- **v1.0.1** — ✍️

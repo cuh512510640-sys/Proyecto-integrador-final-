@@ -1,0 +1,41 @@
+@startuml
+' Propósito: orden de los mensajes al crear un pedido (RF-05, RF-06, RN-03, RN-04)
+title Diagrama de secuencia - Crear pedido
+autonumber
+
+actor Vendedor
+participant ":MenuConsola" as UI
+participant ":PedidoServicio" as PS
+participant ":ClienteServicio" as CS
+participant ":ProductoRepositorio" as PR
+participant ":CalculadoraTotales" as CT
+participant "Pedido.Builder" as B
+participant ":PedidoRepositorio" as PDR
+
+Vendedor -> UI : número de cliente, SKU y cantidades
+UI -> PS : crearPedido(clienteId, skuCantidad)
+PS -> CS : obtener(clienteId)
+CS --> PS : cliente
+
+loop por cada producto del carrito
+  PS -> PS : validar cantidad 1..10
+  PS -> PR : buscarPorSku(sku)
+  PR --> PS : producto
+  alt stock insuficiente
+    PS --> UI : StockInsuficienteException
+    UI --> Vendedor : mensaje de error (no se guarda nada)
+  end
+end
+
+PS -> B : cliente(), agregarLinea()...
+PS -> CT : calcular(lineas)
+CT --> PS : subtotal, descuento, IVA, total
+PS -> B : totales(...).build()
+B --> PS : pedido
+PS -> PDR : guardar(pedido)
+loop por cada producto
+  PS -> PR : guardar(producto con stock descontado)
+end
+PS --> UI : pedido
+UI --> Vendedor : detalle y total del pedido
+@enduml

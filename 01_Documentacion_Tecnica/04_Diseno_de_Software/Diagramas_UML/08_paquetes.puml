@@ -1,0 +1,39 @@
+@startuml
+' Propósito: agrupación lógica del código y dirección de dependencias (sin ciclos)
+title Diagrama de paquetes - mx.tienda.pedidos
+
+package "mx.tienda.pedidos (App, Configuracion)" as raiz {
+  package ui
+  package servicio
+  package fabrica
+  package validacion
+  package modelo
+  package excepciones
+  package repositorio
+  package "repositorio.memoria" as memoria
+  package "repositorio.sqlite" as sqlite
+}
+
+note "App y Configuracion (raíz) arman la aplicación:\neligen la fábrica de repositorios y abren ui." as N1
+N1 .. raiz
+
+ui ..> servicio
+ui ..> fabrica
+ui ..> modelo
+servicio ..> fabrica
+servicio ..> validacion
+servicio ..> repositorio
+servicio ..> modelo
+servicio ..> excepciones
+fabrica ..> validacion
+fabrica ..> modelo
+validacion ..> excepciones
+memoria ..> repositorio
+sqlite ..> repositorio
+memoria ..> modelo
+sqlite ..> modelo
+repositorio ..> modelo
+memoria ..> excepciones
+sqlite ..> excepciones
+excepciones ..> modelo
+@enduml

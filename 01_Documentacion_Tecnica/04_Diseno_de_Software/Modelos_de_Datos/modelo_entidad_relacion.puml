@@ -1,0 +1,55 @@
+@startuml
+' Propósito: modelo físico de datos en SQLite (coincide con database/schema.sql)
+title Modelo entidad-relación (físico) - tienda.db
+hide circle
+skinparam linetype ortho
+
+entity productos {
+  * id : INTEGER <<PK>>
+  --
+  * sku : TEXT <<UNIQUE>>
+  * categoria : TEXT (TENIS | PERFUME)
+  * nombre : TEXT
+  * marca : TEXT
+  * precio : TEXT (decimal exacto)
+  * stock : INTEGER (>= 0)
+  talla : REAL (solo tenis)
+  color : TEXT (solo tenis)
+  mililitros : INTEGER (solo perfume)
+  concentracion : TEXT (solo perfume)
+}
+
+entity clientes {
+  * id : INTEGER <<PK>>
+  --
+  * nombre : TEXT
+  * telefono : TEXT <<UNIQUE>>
+  correo : TEXT
+}
+
+entity pedidos {
+  * id : INTEGER <<PK>>
+  --
+  * cliente_id : INTEGER <<FK>>
+  * fecha : TEXT (ISO-8601)
+  * estado : TEXT
+  * subtotal : TEXT
+  * descuento : TEXT
+  * iva : TEXT
+  * total : TEXT
+}
+
+entity lineas_pedido {
+  * id : INTEGER <<PK>>
+  --
+  * pedido_id : INTEGER <<FK>>
+  * sku : TEXT
+  * nombre_producto : TEXT
+  * cantidad : INTEGER (1..10)
+  * precio_unitario : TEXT
+}
+
+clientes ||--o{ pedidos : realiza
+pedidos ||--|{ lineas_pedido : contiene
+productos ||..o{ lineas_pedido : "se vende en (por sku, sin FK)"
+@enduml

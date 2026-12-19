@@ -1,0 +1,19 @@
+@startuml
+' Propósito: estados, eventos y transiciones del pedido (RF-07, RF-08, RN-05, RN-06)
+title Diagrama de máquina de estados - Pedido
+
+[*] --> REGISTRADO : crearPedido() / descontar stock
+REGISTRADO --> PAGADO : registrar pago
+REGISTRADO --> CANCELADO : cancelar / devolver stock
+PAGADO --> ENVIADO : enviar
+PAGADO --> CANCELADO : cancelar / devolver stock
+ENVIADO --> ENTREGADO : confirmar entrega
+ENTREGADO --> [*]
+CANCELADO --> [*]
+
+note right of ENVIADO
+  Desde ENVIADO ya no se puede cancelar.
+  Cualquier otra transición lanza
+  TransicionInvalidaException.
+end note
+@enduml
