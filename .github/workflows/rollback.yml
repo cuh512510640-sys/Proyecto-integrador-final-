@@ -1,0 +1,46 @@
+# Rollback controlado: descarga el JAR de una release anterior, lo despliega en el
+# entorno de pruebas y lo verifica. Se ejecuta a mano desde la pestaña Actions.
+
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_actual:
+        description: "Versión desplegada que falló (ej. v1.0.1)"
+        required: true
+      version_anterior:
+        description: "Versión estable a la que se regresa (ej. v1.0.0)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03_Software
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Descargar ambas versiones de las releases
+        run: |
+          mkdir -p rel/actual rel/anterior
+          gh release download "${{ inputs.version_actual }}" -p "sistema-pedidos-*.jar" -D rel/actual
+          gh release download "${{ inputs.version_anterior }}" -p "sistema-pedidos-*.jar" -D rel/anterior
+      - name: Simular el despliegue de la versión con problema
+        run: |
+          chmod +x scripts/*.sh
+          ./scripts/desplegar.sh "$(ls rel/anterior/*.jar | head -1)"
+          ./scripts/desplegar.sh "$(ls rel/actual/*.jar | head -1)"
+      - name: Ejecutar rollback y verificar
+        run: |
+          ./scripts/rollback.sh
+          cat despliegue/historial.log
