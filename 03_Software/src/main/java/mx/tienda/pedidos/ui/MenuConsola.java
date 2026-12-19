@@ -41,7 +41,7 @@ public class MenuConsola {
     public MenuConsola(FabricaRepositorios fabrica, Scanner entrada, PrintStream salida, String version) {
         this.catalogo = new CatalogoServicio(fabrica.productos());
         this.clientes = new ClienteServicio(fabrica.clientes());
-        this.pedidos = new PedidoServicio(fabrica, new CalculadoraTotales());
+        this.pedidos = new PedidoServicio(fabrica, this.clientes, new CalculadoraTotales());
         this.entrada = entrada;
         this.salida = salida;
         this.version = version;
