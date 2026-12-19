@@ -71,7 +71,7 @@ public interface FabricaRepositorios {
 
 Después: la interfaz solo declara los tres métodos y `Configuracion.crearFabrica(modo)` decide la familia.
 
-**Pruebas de regresión:** las pruebas automatizadas que no usan SQLite se ejecutaron antes (35, todas aprobadas) y después del cambio (36, todas aprobadas; entre ambas corridas se agregó `DatosDePruebaTest`). La prueba `FabricaYSingletonTest` se actualizó para usar `Configuracion.crearFabrica`. Las pruebas con SQLite real (CP19, CP20) se verifican en el pipeline. ✍️ Agregar enlace a la ejecución del pipeline que lo confirma.
+**Pruebas de regresión:** las pruebas automatizadas que no usan SQLite se ejecutaron antes (35, todas aprobadas) y después del cambio (36, todas aprobadas; entre ambas corridas se agregó `DatosDePruebaTest`). La prueba `FabricaYSingletonTest` se actualizó para usar `Configuracion.crearFabrica`. Las pruebas con SQLite real (CP19, CP20) se verifican en el pipeline: la [primera ejecución en GitHub Actions](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/actions/runs/50536730934) corrió las 38 pruebas (incluidas CP19 y CP20) sin fallas.
 
 **Nota de transparencia:** R-01 se hizo durante el desarrollo inicial con apoyo de IA (declarado en el documento integrador), antes de subir el código al repositorio.
 

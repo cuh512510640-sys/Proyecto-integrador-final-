@@ -1,7 +1,5 @@
 # Registro de liberación
 
-> ✍️ Completar con los datos reales de GitHub (ID de commit, enlaces a ejecuciones y a la release).
-
 | Versión | Fecha | Commit | Ejecución del pipeline | Release | Contenido | Verificación |
 |---|---|---|---|---|---|---|
 | v1.0.0 | 2026-12-19 | [`c516865`](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/commit/c516865) | [Run 50547385540](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/actions/runs/50547385540) | [v1.0.0](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/releases/tag/v1.0.0) | RF-01 a RF-11, CI/CD, documentación, refactorización R-02 ([PR #14](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/pull/14)) | `desplegar-pruebas` en verde (DEMO OK) + JAR `sistema-pedidos-1.0.0.jar` publicado. ✍️ descarga y prueba manual del JAR |
