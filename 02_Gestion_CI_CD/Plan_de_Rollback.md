@@ -32,8 +32,8 @@ Antes de cualquier rollback, respaldar `datos/tienda.db` (ver [Liberacion_y_Mant
 
 Para quitar el cambio del código: `git revert <commit>` en una rama `fix/…`, PR, pipeline en verde y nueva versión de parche.
 
-## 6. Evidencia ✍️
+## 6. Evidencia
 
 | Fecha | De → a | Medio | Enlace a la ejecución | Resultado |
 |---|---|---|---|---|
-| ✍️ | v1.0.1 → v1.0.0 | Workflow Rollback | ✍️ | ✍️ |
+| 2026-12-19 | v1.0.1 → v1.0.0 | Workflow Rollback | [Run 50547806742](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/actions/runs/50547806742) | ✅ `ROLLBACK sistema-pedidos-1.0.1.jar -> sistema-pedidos-1.0.0.jar` y `[OK] Versión 1.0.0 verificada` |

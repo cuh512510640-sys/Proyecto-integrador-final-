@@ -75,9 +75,9 @@ Después: la interfaz solo declara los tres métodos y `Configuracion.crearFabri
 
 **Nota de transparencia:** R-01 se hizo durante el desarrollo inicial con apoyo de IA (declarado en el documento integrador), antes de subir el código al repositorio.
 
-## 4. Refactorización R-02 (por hacer en un pull request) ✍️
+## 4. Refactorización R-02 (hecha en el PR #14)
 
 - **Problema:** `PedidoServicio` crea `new ClienteServicio(fabrica.clientes())` dentro de su constructor (dependencia oculta, acoplamiento a una clase concreta).
 - **Cambio:** recibir `ClienteServicio` como parámetro del constructor; `App`, `MenuConsola` y las pruebas lo pasan.
 - **Regresión:** el pipeline debe pasar las mismas pruebas antes y después.
-- **Evidencia:** ✍️ enlace al PR, commit y ejecución del pipeline. Registrar en `Registro_de_Cambios`.
+- **Evidencia:** [PR #14](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/pull/14), commit [`67049d7`](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/commit/67049d7), [ejecución del pipeline en verde](https://github.com/cuh512510640-sys/Proyecto-integrador-final-/actions/runs/50546631270). Registrado como CC-03 en `Registro_de_Cambios`.

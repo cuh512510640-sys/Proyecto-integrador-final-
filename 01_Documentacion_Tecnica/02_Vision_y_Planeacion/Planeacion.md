@@ -20,7 +20,7 @@ Visión, problema, objetivos, usuarios y alcance: [Vision_y_Alcance.md](../03_In
 - Tablero con columnas: Backlog → Por hacer → En progreso (límite WIP = 2) → En revisión (PR) → Hecho.
 - Cada historia de usuario es una tarjeta enlazada con su *issue* de GitHub.
 - Una tarjeta pasa a "Hecho" solo si su PR pasó el pipeline (definición de terminado).
-- ✍️ **Evidencia:** enlace al tablero: `PEGAR_URL_DEL_TABLERO` y capturas en `Evidencias/`.
+- **Evidencia:** enlace al tablero: https://trello.com/b/W1CrZreU/pif-sistema-de-pedidos-tienda-de-tenis-y-perfumes · issues de GitHub: https://github.com/cuh512510640-sys/Proyecto-integrador-final-/issues · ✍️ capturas en `Evidencias/`.
 
 ## 3. Cronograma por iteraciones
 
