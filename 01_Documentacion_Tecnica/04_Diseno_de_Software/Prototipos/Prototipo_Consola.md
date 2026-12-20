@@ -1,6 +1,6 @@
 # Prototipo de interfaz (consola)
 
-Se diseñó primero en texto, se revisó en la validación de requisitos y luego se implementó en `ui/MenuConsola`. ✍️ Agregar capturas reales de la versión final en `04_Manual_de_Usuario`.
+Se diseñó primero en texto, se revisó en la validación de requisitos y luego se implementó en `ui/MenuConsola`. Las capturas reales de la versión final están en `04_Manual_de_Usuario/capturas/` (menú principal, registro de producto y creación de pedido).
 
 ## Menú principal
 

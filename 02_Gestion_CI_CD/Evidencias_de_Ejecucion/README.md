@@ -1,4 +1,4 @@
-# Evidencias de ejecución del pipeline ✍️
+# Evidencias de ejecución del pipeline
 
 Guardar aquí capturas (PNG) y llenar la tabla con enlaces reales a GitHub Actions.
 

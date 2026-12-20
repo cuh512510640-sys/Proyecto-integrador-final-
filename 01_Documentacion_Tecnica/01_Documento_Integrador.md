@@ -55,7 +55,16 @@ Pipeline en [`.github/workflows/ci-cd.yml`](../.github/workflows/ci-cd.yml) con 
 
 ## 7. Declaración de uso de IA
 
-Se utilizó Claude (Anthropic) como apoyo para: generar una primera versión del código, las pruebas, el pipeline, los diagramas PlantUML y borradores de esta documentación, y para detectar las dependencias circulares de la refactorización R-01. ✍️ Describir qué revisaste, qué cambiaste y cómo verificaste (por ejemplo: leí cada clase, ejecuté las pruebas y la demo, hice la entrevista y ajusté requisitos, hice la refactorización R-02 por mi cuenta). Las entrevistas, validaciones, ejecuciones del pipeline, video y colaboraciones fueron realizadas por el estudiante.
+Se utilizó Claude (Anthropic), un asistente de IA, durante todo el proyecto. Lo que hizo la IA, por indicación del estudiante:
+
+- **Código y pruebas:** primera versión del código Java, las 38 pruebas JUnit, el pipeline (`ci-cd.yml` y `rollback.yml`), los diagramas PlantUML y los borradores de esta documentación. Detectó las dependencias circulares de la refactorización R-01 y escribió el cambio de la refactorización R-02 (PR #14).
+- **Repositorio y pipeline:** subió el proyecto a GitHub, hizo la ejecución fallida controlada (IVA 0.15) y su corrección, creó los issues #1 a #13, abrió y unió el PR #14, publicó las versiones v1.0.0 y v1.0.1 y lanzó el rollback. Activó el *Dependency graph* del repositorio con autorización del estudiante.
+- **Registros y evidencias:** llenó el CHANGELOG, el registro de liberación, el Excel de calidad con los resultados reales del pipeline y las capturas de las evidencias. Ejecutó las pruebas manuales CP22 y CP23 con el JAR de la release y generó las capturas de consola del manual y los PDF.
+- **Tablero:** movió las tarjetas del tablero de Trello y les agregó los enlaces a los issues y a las ejecuciones.
+
+Todo lo anterior se verificó con resultados reales: ejecuciones de GitHub Actions en verde (y en rojo en la falla controlada), la release publicada con su SHA-256 y la ejecución del JAR en Windows.
+
+✍️ Describir qué revisaste tú y cómo lo verificaste (por ejemplo: leí cada clase, revisé el PR #14, probé el menú, comparé los totales con la calculadora). La entrevista, la validación de requisitos, el video, la revisión del compañero y las aportaciones de colaboración son trabajo del estudiante.
 
 ## 8. Conclusiones individuales ✍️
 

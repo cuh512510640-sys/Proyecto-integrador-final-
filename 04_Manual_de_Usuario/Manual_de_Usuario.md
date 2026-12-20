@@ -1,7 +1,5 @@
 # Manual de usuario — Sistema de Pedidos (v1.0.0)
 
-> ✍️ Reemplazar cada "📷 Captura" por una captura real de la versión final.
-
 ## 1. Propósito
 
 Registrar productos (tenis y perfumes), clientes y pedidos de la tienda; calcular el total a cobrar; seguir el estado de cada pedido y ver un reporte de ventas.
@@ -16,7 +14,9 @@ Registrar productos (tenis y perfumes), clientes y pedidos de la tienda; calcula
 1. Pon el archivo `.jar` en una carpeta, por ejemplo `SistemaPedidos`.
 2. Abre una terminal en esa carpeta. En Windows, escribe primero `chcp 65001` para ver bien los acentos.
 3. Ejecuta: `java -jar sistema-pedidos-1.0.0.jar`
-4. Aparece el menú principal. 📷 Captura
+4. Aparece el menú principal:
+
+![Menú principal de la versión 1.0.0](capturas/01_menu_principal.png)
 
 La primera vez se crea la carpeta `datos/` con la base de datos. Para probar sin capturar nada, elige la opción **13. Cargar datos de prueba**.
 
@@ -32,7 +32,7 @@ El menú tiene cuatro grupos: **Catálogo** (1-5), **Clientes** (6-7), **Pedidos
 2. Captura SKU (ej. `TEN-010`), nombre, marca, precio **sin IVA** y stock inicial.
 3. Tenis: talla de 22 a 31 en medios (ej. `26.5`) y color. Perfume: mililitros (1 a 500) y concentración (`EDT`, `EDP`, `PARFUM` o `COLONIA`).
 
-📷 Captura
+![Registro de un tenis con la opción 3 y consulta con la opción 1](capturas/02_registrar_producto.png)
 
 ### 5.2 Ver y buscar productos (opciones 1 y 2)
 
@@ -56,7 +56,7 @@ Nombre completo, teléfono de 10 dígitos y correo (opcional, Enter para omitir)
 
 **Reglas:** compras de $3,000 o más (subtotal) tienen 10 % de descuento; el IVA es 16 %. Si un producto no tiene suficiente stock, el pedido no se guarda.
 
-📷 Captura
+![Pedido con descuento e IVA creado con la opción 8](capturas/03_crear_pedido.png)
 
 ### 5.6 Seguir un pedido (opciones 9, 10 y 11)
 
