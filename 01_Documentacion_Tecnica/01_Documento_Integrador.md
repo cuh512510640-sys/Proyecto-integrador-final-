@@ -64,7 +64,7 @@ Se utilizó Claude (Anthropic), un asistente de IA, durante todo el proyecto. Lo
 
 Todo lo anterior se verificó con resultados reales: ejecuciones de GitHub Actions en verde (y en rojo en la falla controlada), la release publicada con su SHA-256 y la ejecución del JAR en Windows.
 
-✍️ Describir qué revisaste tú y cómo lo verificaste (por ejemplo: leí cada clase, revisé el PR #14, probé el menú, comparé los totales con la calculadora). La entrevista, la validación de requisitos, el video, la revisión del compañero y las aportaciones de colaboración son trabajo del estudiante.
+✍️ Describir qué revisaste tú y cómo lo verificaste (por ejemplo: leí cada clase, revisé el PR #14, probé el menú, comparé los totales con la calculadora). La entrevista, la validación de requisitos, la revisión del compañero y las aportaciones de colaboración son trabajo del estudiante.
 
 ## 8. Conclusiones individuales ✍️
 

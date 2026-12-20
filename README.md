@@ -44,7 +44,6 @@ cd 03_Software && mvn verify
 | 3 | Producto de software | [03_Software](03_Software/) · Release `v1.0.0` |
 | 4 | Manual de usuario | [04_Manual_de_Usuario/Manual_de_Usuario.pdf](04_Manual_de_Usuario/Manual_de_Usuario.pdf) |
 | 5 | Registro de pruebas, trazabilidad y calidad | [05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) |
-| 6 | Video demostrativo | [06_Video_Demostrativo/Demostracion.mp4](06_Video_Demostrativo/Demostracion.mp4) o artefacto de la release |
 | 7 | Informe de colaboración técnica | [07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) |
 
 ## Tecnologías
